@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ABC Badminton Coach - an open agentic website</title>
+  <meta name="description" content="An open agentic website: a small agent network that answers filming, published-figures and app-status questions, running entirely in your browser.">
+  <link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent manifest">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <p class="eyebrow">Open agentic website</p>
+    <h1>ABC Badminton Coach</h1>
+    <p class="lede">Film one good match video, see what the published figures say, and check which platforms the app is on. Ask the agent network below, or read the facts yourself. Everything runs in your browser.</p>
+  </header>
+
+  <main>
+    <section class="ask" aria-label="Try a question">
+      <h2>Try a question</h2>
+      <div class="chips">
+        <button type="button" class="chip" data-ask="How should I film a match so it can be analysed?" disabled>How should I film a match?</button>
+        <button type="button" class="chip" data-ask="Why do some videos not get a level? Give me the published numbers." disabled>Why do some videos not get a level?</button>
+        <button type="button" class="chip" data-ask="Is there an Android or Wear OS version?" disabled>Is there an Android version?</button>
+        <button type="button" class="chip" data-ask="How does the engine choose a level?" disabled>How does the engine choose a level?</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card" id="sec-filming" aria-labelledby="h-filming">
+        <h2 id="h-filming">Filming guide</h2>
+        <div id="filming-body"></div>
+      </section>
+
+      <section class="card" id="sec-research" aria-labelledby="h-research">
+        <h2 id="h-research">Published research</h2>
+        <div id="research-body"></div>
+      </section>
+
+      <section class="card" id="sec-app" aria-labelledby="h-app">
+        <h2 id="h-app">App status</h2>
+        <div id="app-body"></div>
+      </section>
+
+      <section class="card" id="sec-boundaries" aria-labelledby="h-bound">
+        <h2 id="h-bound">What this site does not cover</h2>
+        <div id="boundaries-body"></div>
+      </section>
+    </div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the agent network</h2>
+      <p>A router agent hands your question to a filming guide, a published-research agent or an app-status agent. They read the facts above and highlight the matching card.</p>
+      <p class="assistant-note">With no key, a small rule-based router runs inside this page and nothing is sent anywhere. If you add your own key and provider URL in the settings, your messages and the facts the agents read go to that provider, and your key stays in this browser only.</p>
+      <p id="assistant-status" role="status">Connecting the assistant... If this message stays, the assistant could not load. The facts above still work.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section class="card wide" id="for-agents" aria-labelledby="h-agents">
+      <h2 id="h-agents">For agents and developers</h2>
+      <p>This site follows the Minimum Viable Specification for a Worldwide Agentic Web (MVP profile 0.3). Other agentic sites may load this network and run it in their own visitor's browser.</p>
+      <dl class="files" id="files"></dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>Independent demo for the Open Agentic Web Challenge. The facts are published aggregate figures; no customer data is shown. MIT licensed; the runtime folder keeps its own Apache-2.0 license.</p>
+  </footer>
+</body>
+</html>

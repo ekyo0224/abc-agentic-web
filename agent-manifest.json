@@ -1,0 +1,80 @@
+{
+  "brand": "ABC Badminton Coach Assistant",
+  "networks": [
+    {
+      "name": "abc_badminton_coach",
+      "front_man": "coach_router",
+      "hocon": "./abc_badminton_coach.network.json",
+      "description": "Ask how to film a badminton match, what the published figures say, or which platforms the app is on.",
+      "tags": [
+        "agentified-website",
+        "badminton"
+      ],
+      "sample_queries": [
+        "How should I film a match so it can be analysed?",
+        "Why do some videos not get a level? Give me the published numbers.",
+        "Is there an Android or Wear OS version?",
+        "How does the engine choose a level?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://abc-rules/v1",
+    "publisher_funded": true,
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. The optional MCP endpoint of this project does not allow browser origins, so it is not used."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "abc_badminton_coach",
+    "front_man": "coach_router",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b6b45"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "abc_badminton_coach",
+        "front_man": "coach_router",
+        "aliases": [
+          "abc_badminton_coach",
+          "coach_router"
+        ],
+        "url": "abc_badminton_coach"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_filming_guide",
+      "get_published_research",
+      "get_app_status",
+      "show_section"
+    ]
+  }
+}

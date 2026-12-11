@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "abc_badminton_coach",
+      "front_man": "coach_router",
+      "aliases": [
+        "abc_badminton_coach",
+        "coach_router"
+      ],
+      "url": "abc_badminton_coach"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
